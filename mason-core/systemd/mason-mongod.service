@@ -1,0 +1,35 @@
+[Unit]
+Description=Mason Core DB (FerretDB MongoDB-compatible · SQLite · Pi-tuned)
+Documentation=https://docs.ferretdb.io
+After=network.target
+PartOf=mason-core.target
+
+# FerretDB: MongoDB wire-protocol server backed by SQLite.
+# Drop-in replacement for mongod — open5gs UDR connects to
+# mongodb://127.0.0.1:27017/open5gs unchanged.
+
+[Service]
+Type=simple
+User=ferretdb
+Group=ferretdb
+
+ExecStart=/usr/bin/ferretdb \
+    --listen-addr=127.0.0.1:27017 \
+    --handler=sqlite \
+    --sqlite-url=file:///var/lib/mason-core/ferretdb/ \
+    --log-level=warn \
+    --state-dir=/var/lib/mason-core/ferretdb/.ferretdb-state
+
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=15
+LimitNOFILE=64000
+MemoryMax=128M
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mason-mongod
+
+[Install]
+WantedBy=mason-core.target

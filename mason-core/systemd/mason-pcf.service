@@ -1,0 +1,16 @@
+[Unit]
+Description=Mason Core PCF (Policy Control Function)
+After=network.target mason-nrf.service
+PartOf=mason-core.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/open5gs-pcfd -c /etc/mason-core/pcf.yaml
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+MemoryMax=64M
+
+[Install]
+# PCF is disabled — not pulled into mason-core.target
+# WantedBy=mason-core.target

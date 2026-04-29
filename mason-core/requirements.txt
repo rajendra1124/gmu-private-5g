@@ -1,0 +1,114 @@
+# ============================================================
+# Mason Core + OcuDu gNB (USRP B210 SDR) — Full Dependency List
+# Raspberry Pi 4/5, Debian Bookworm / Ubuntu 22.04 (arm64)
+# ============================================================
+#
+# PYTHON PACKAGES — install with:
+#   pip3 install -r requirements.txt
+#
+reportlab>=4.0
+#
+# ============================================================
+# SYSTEM PACKAGES — install with:
+#   sudo apt-get install -y <packages>
+# ============================================================
+#
+# ── Core build tools ─────────────────────────────────────────
+# build-essential
+# cmake
+# meson
+# ninja-build
+# pkg-config
+# flex
+# bison
+# git
+# curl
+# wget
+# gnupg2
+# ca-certificates
+# python3-setuptools
+# python3-wheel
+#
+# ── open5gs C library dependencies ───────────────────────────
+# libgnutls28-dev
+# libgcrypt-dev
+# libssl-dev
+# libidn11-dev
+# libmongoc-dev
+# libbson-dev
+# libsctp-dev
+# libyaml-dev
+# libmicrohttpd-dev
+# libcurl4-gnutls-dev
+# libnghttp2-dev
+# libtins-dev
+# libtalloc-dev
+#
+# ── Kernel modules (load at runtime) ─────────────────────────
+# tun        (UPF TUN interface — modprobe tun)
+# sctp       (AMF NGAP — modprobe sctp)
+#
+# ── Networking / NAT ─────────────────────────────────────────
+# iptables-persistent
+# netfilter-persistent
+#
+# ── Database: MongoDB or FerretDB ────────────────────────────
+#   Pi 4 (ARMv8.0-A): mongodb-org 4.4
+#   Pi 5 (ARMv8.2-A): mongodb-org 7.0
+#   Debian 13 / DietPi Trixie: FerretDB v1.x (arm64 .deb from GitHub)
+#     https://github.com/FerretDB/FerretDB/releases
+#
+# ── Node.js 20 LTS (subscriber WebUI) ───────────────────────
+#   Install via NodeSource:
+#   curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash -
+#   sudo apt-get install -y nodejs
+#
+# ── Monitoring stack ──────────────────────────────────────────
+#   Prometheus 2.51.2 (arm64 binary from GitHub releases)
+#     https://github.com/prometheus/prometheus/releases
+#   Node Exporter 1.8.0 (arm64 binary from GitHub releases)
+#     https://github.com/prometheus/node_exporter/releases
+#   Grafana OSS (apt repo: https://apt.grafana.com)
+#     sudo apt-get install -y grafana
+#
+# ============================================================
+# OcuDu gNB (srsRAN Project) + USRP B210 SDR dependencies
+# Build srsRAN from source: https://github.com/srsran/srsRAN_Project
+# ============================================================
+#
+# ── UHD (USRP Hardware Driver) ───────────────────────────────
+# libuhd-dev
+# uhd-host
+#   After install, download USRP B210 FPGA bitfiles:
+#   sudo uhd_images_downloader -t b2xx
+#
+# ── srsRAN build dependencies ────────────────────────────────
+# cmake
+# build-essential
+# g++
+# ninja-build
+# libfftw3-dev
+# libmbedtls-dev
+# libboost-program-options-dev
+# libboost-all-dev
+# libconfig++-dev
+# libsctp-dev
+# libzmq3-dev
+# libyaml-cpp-dev
+# libgtest-dev
+#
+# ── Optional: ZMQ RF emulation (testing without SDR hardware) -
+# libzmq3-dev
+# python3-zmq
+#
+# ── Real-time / low-latency tuning (recommended for SDR) ─────
+# linux-image-rt-arm64    (real-time kernel, if available for your board)
+# cpufrequtils            (lock CPU governor to performance)
+# tuned                   (optional: apply latency-performance profile)
+#
+# ── Measurement and diagnostics ──────────────────────────────
+# tshark
+# iperf3
+# iproute2
+# tcpdump
+# linux-perf

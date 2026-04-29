@@ -1,0 +1,27 @@
+# Mason Core — PCF (Policy Control Function)
+# Provides AM policy for UE registration. Required by AMF in open5gs v2.6+.
+
+logger:
+  file:
+    path: /var/log/mason-core/pcf.log
+  level: info
+
+global:
+  max:
+    ue: 32
+    peer: 64
+
+pcf:
+#  sbi:
+#    server:
+#      - address: 127.0.0.13
+#       port: 7777
+#    client:
+#      nrf:
+#        - uri: http://127.0.0.10:7777
+#      udr:
+#        - uri: http://127.0.0.20:7777
+#  metrics:
+#    server:
+#      - address: 127.0.0.13
+#        port: 9090
